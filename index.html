@@ -148,6 +148,52 @@ const gift=document.getElementById('giftBox'),giftMsg=document.getElementById('g
 const questions=[['Who is more childish? 😂',['You','Me','Both of us']],['Who worries more? 🥺',['You','Me','Both of us']],['Who should smile more often? ❤️',['You','Me','Both of us']],['Who is a little more stubborn? 😄',['You','Me','Both of us']]];let qi=0;function renderQuestion(){document.getElementById('question').textContent=questions[qi][0];const box=document.getElementById('answers');box.innerHTML='';questions[qi][1].forEach(a=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{document.getElementById('quizResult').textContent=a==='Both of us'?'Correct answer! We make a pretty good team. 😂❤️':'Hmm… I have my own answer, but I love yours! ❤️';document.getElementById('nextQuestion').classList.remove('hidden')};box.appendChild(b)});document.getElementById('quizResult').textContent='';document.getElementById('nextQuestion').classList.add('hidden')}renderQuestion();document.getElementById('nextQuestion').onclick=()=>{qi=(qi+1)%questions.length;renderQuestion()};
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
+
+// Gift-catching mini game
+const chaseStage=document.getElementById('chaseStage');
+const chaseGift=document.getElementById('chaseGift');
+const chaseHint=document.getElementById('chaseHint');
+const chaseCount=document.getElementById('chaseCount');
+const claimGift=document.getElementById('claimGift');
+const chasePrize=document.getElementById('chasePrize');
+const playAgain=document.getElementById('playAgain');
+let giftCatches=0,gameFinished=false;
+function moveChaseGift(){
+  const maxX=Math.max(0,chaseStage.clientWidth-chaseGift.offsetWidth-12);
+  const maxY=Math.max(0,chaseStage.clientHeight-chaseGift.offsetHeight-12);
+  chaseGift.style.left=(6+Math.random()*maxX)+'px';
+  chaseGift.style.top=(6+Math.random()*maxY)+'px';
+  chaseGift.style.transform='rotate('+(Math.random()*20-10)+'deg)';
+}
+function resetChase(){
+  giftCatches=0;gameFinished=false;
+  chaseCount.textContent='Catches: 0 / 5';
+  chaseHint.textContent='Come on, Nammo… catch me if you can! 😂';
+  chaseGift.classList.remove('hidden');
+  claimGift.classList.add('hidden');
+  chasePrize.classList.add('hidden');
+  moveChaseGift();
+}
+chaseGift.addEventListener('click',()=>{
+  if(gameFinished)return;
+  giftCatches++;
+  chaseCount.textContent='Catches: '+giftCatches+' / 5';
+  if(giftCatches<5){
+    const lines=['Hehe, missed me! 😂','Almost… try again! 💗','You are getting closer!','One more little chase! 😜'];
+    chaseHint.textContent=lines[giftCatches-1];
+    moveChaseGift();
+  }else{
+    gameFinished=true;
+    chaseGift.classList.add('hidden');
+    chaseHint.textContent='Okay okay… you caught me! 🥹';
+    chasePrize.classList.remove('hidden');
+    for(let i=0;i<10;i++)setTimeout(petals,i*90);
+  }
+});
+playAgain.addEventListener('click',resetChase);
+window.addEventListener('resize',()=>{if(!gameFinished)moveChaseGift()});
+resetChase();
+
 </script>
 </body>
 </html>
