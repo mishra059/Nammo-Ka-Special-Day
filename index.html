@@ -14,9 +14,9 @@
 @media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.wrap{padding:16px}}
 
 .chase{max-width:720px;margin:0 auto;text-align:center;padding:24px;border:1px solid #f5e6cc55;background:linear-gradient(145deg,#ffffff0d,#ffffff03)}
-.chase-hint{color:var(--blush);font-size:19px;margin:4px 0 14px}
-.chase-stage{height:250px;position:relative;overflow:hidden;border:1px dashed #f5e6cc55;background:radial-gradient(ellipse at center,#a51d4326,transparent 70%);border-radius:4px}
-.chase-gift{position:absolute;left:calc(50% - 34px);top:calc(50% - 34px);width:68px;height:68px;border:1px solid #f5e6cc88;border-radius:18px;background:linear-gradient(135deg,#a51d43,#6e0b29);font-size:37px;cursor:pointer;box-shadow:0 10px 28px #16000b66;touch-action:manipulation;transition:left .18s ease,top .18s ease,transform .18s ease}
+.chase-hint{color:#fff8f2;font-size:clamp(20px,3vw,25px);font-weight:bold;text-shadow:0 2px 10px #21000b,0 0 18px #e98aa9;margin:4px 0 18px;line-height:1.45}
+.chase-stage{height:280px;position:relative;overflow:hidden;border:1px solid #f5e6cc88;background:radial-gradient(ellipse at center,#d52d5a45,transparent 72%),linear-gradient(135deg,#5b0824aa,#26030f99);border-radius:12px;box-shadow:inset 0 0 45px #16000b55,0 12px 30px #16000b44}
+.chase-gift{position:absolute;left:calc(50% - 34px);top:calc(50% - 34px);width:72px;height:72px;border:1px solid #ffe8d6;border-radius:20px;background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;cursor:pointer;box-shadow:0 10px 28px #16000b88,0 0 20px #f4c6d755;touch-action:manipulation;transition:left .09s ease-out,top .09s ease-out,transform .09s ease-out;z-index:2}
 .chase-gift:focus-visible{outline:3px solid var(--champagne);outline-offset:4px}
 .chase-count{font:12px Arial;letter-spacing:.12em;color:#e6c5d0;margin:18px 0}
 .chase-prize{max-width:520px;margin:22px auto 0;padding:24px;background:var(--ivory);color:#4b2030;animation:appear .5s}
@@ -67,7 +67,6 @@
   <div class="chase-stage" id="chaseStage">
     <button class="chase-gift" id="chaseGift" type="button" aria-label="Catch the moving gift">🎁</button>
   </div>
-  <p class="chase-count" id="chaseCount">Catches: 0 / 5</p>
   <button class="btn hidden" id="claimGift" type="button">Okay, you win. Open your gift ❤️</button>
   <div class="chase-prize hidden" id="chasePrize" aria-live="polite">
     <div class="prize-heart">♥</div>
@@ -149,49 +148,66 @@ const questions=[['Who is more childish? 😂',['You','Me','Both of us']],['Who 
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
 
-// Gift-catching mini game
-const chaseStage=document.getElementById('chaseStage');
-const chaseGift=document.getElementById('chaseGift');
-const chaseHint=document.getElementById('chaseHint');
-const chaseCount=document.getElementById('chaseCount');
-const claimGift=document.getElementById('claimGift');
-const chasePrize=document.getElementById('chasePrize');
-const playAgain=document.getElementById('playAgain');
-let giftCatches=0,gameFinished=false;
-function moveChaseGift(){
-  const maxX=Math.max(0,chaseStage.clientWidth-chaseGift.offsetWidth-12);
-  const maxY=Math.max(0,chaseStage.clientHeight-chaseGift.offsetHeight-12);
-  chaseGift.style.left=(6+Math.random()*maxX)+'px';
-  chaseGift.style.top=(6+Math.random()*maxY)+'px';
-  chaseGift.style.transform='rotate('+(Math.random()*20-10)+'deg)';
+// Gift-catching mini game: count taps reliably on mouse, touch and keyboard.
+const chaseStage = document.getElementById('chaseStage');
+const chaseGift = document.getElementById('chaseGift');
+const chaseHint = document.getElementById('chaseHint');
+const chaseCount = document.getElementById('chaseCount');
+const chasePrize = document.getElementById('chasePrize');
+const playAgain = document.getElementById('playAgain');
+let giftCatches = 0;
+let gameFinished = false;
+
+function moveChaseGift() {
+  const pad = 12;
+  const maxX = Math.max(pad, chaseStage.clientWidth - chaseGift.offsetWidth - pad);
+  const maxY = Math.max(pad, chaseStage.clientHeight - chaseGift.offsetHeight - pad);
+  chaseGift.style.left = (pad + Math.random() * (maxX - pad)) + 'px';
+  chaseGift.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
+  chaseGift.style.transform = 'rotate(' + (Math.random() * 18 - 9) + 'deg)';
 }
-function resetChase(){
-  giftCatches=0;gameFinished=false;
-  chaseCount.textContent='Catches: 0 / 5';
-  chaseHint.textContent='Come on, Nammo… catch me if you can! 😂';
-  chaseGift.classList.remove('hidden');
-  claimGift.classList.add('hidden');
+
+function resetChase() {
+  giftCatches = 0;
+  gameFinished = false;
+  chaseHint.textContent = 'Come on, Nammo… catch me if you can! 😂';
+  chaseGift.hidden = false;
   chasePrize.classList.add('hidden');
   moveChaseGift();
 }
-chaseGift.addEventListener('click',()=>{
-  if(gameFinished)return;
-  giftCatches++;
-  chaseCount.textContent='Catches: '+giftCatches+' / 5';
-  if(giftCatches<5){
-    const lines=['Hehe, missed me! 😂','Almost… try again! 💗','You are getting closer!','One more little chase! 😜'];
-    chaseHint.textContent=lines[giftCatches-1];
+
+function catchGift(event) {
+  if (event) event.preventDefault();
+  if (gameFinished) return;
+
+  giftCatches += 1;
+
+  if (giftCatches < 5) {
+    const messages = [
+      'Hehe! Too slow, Nammo! 😂',
+      'Oops… I slipped away! 💗',
+      'Nearly got me! Try again! 😜',
+      'Last chance… maybe! 🙈'
+    ];
+    chaseHint.textContent = messages[giftCatches - 1];
     moveChaseGift();
-  }else{
-    gameFinished=true;
-    chaseGift.classList.add('hidden');
-    chaseHint.textContent='Okay okay… you caught me! 🥹';
+  } else {
+    gameFinished = true;
+    chaseGift.hidden = true;
+    chaseHint.textContent = 'Okay okay… you caught me! 🥹';
     chasePrize.classList.remove('hidden');
-    for(let i=0;i<10;i++)setTimeout(petals,i*90);
+    for (let i = 0; i < 10; i++) setTimeout(petal, i * 90);
   }
+}
+
+chaseGift.addEventListener('pointerdown', catchGift);
+chaseGift.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter' || event.key === ' ') catchGift(event);
 });
-playAgain.addEventListener('click',resetChase);
-window.addEventListener('resize',()=>{if(!gameFinished)moveChaseGift()});
+playAgain.addEventListener('click', resetChase);
+window.addEventListener('resize', function() {
+  if (!gameFinished) moveChaseGift();
+});
 resetChase();
 
 </script>
