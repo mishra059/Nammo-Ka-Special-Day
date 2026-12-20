@@ -140,8 +140,19 @@ And remember, no matter how far Oman is from Prayagraj, you are always close to 
 <div class="sign">With lots of love ❤️</div></article>
   </section>
   <section class="section" id="quiz">
-   <h2>Just between us</h2><p class="sub">No marks, no pressure. Just answer honestly!</p>
-   <div class="quiz-card"><h3 id="question">Who is more childish? 😂</h3><div class="answers" id="answers"><button class="answer">You</button><button class="answer">Me</button><button class="answer">Both of us</button></div><div class="quiz-result" id="quizResult" aria-live="polite"></div><button class="secondary hidden" id="nextQuestion">Next question →</button></div>
+   <h2>Just between us</h2><p class="sub">A few questions for you, Nammo. No marks, no pressure — just answer honestly! ❤️</p>
+   <div class="quiz-card" id="personalQuiz">
+    <div class="eyebrow" id="quizRound">ROUND 1 · FUNNY</div>
+    <p style="color:#f4dce4;font:12px Arial;letter-spacing:.12em;margin:12px 0" id="quizProgress">QUESTION 1 OF 12</p>
+    <h3 id="question" style="color:#fff0f5;line-height:1.5">Who is more childish between us?</h3>
+    <div class="answers" id="answers"></div>
+    <div id="openAnswerWrap" class="hidden" style="margin-top:18px">
+     <textarea id="openAnswer" rows="3" placeholder="Type your answer here… ❤️" style="box-sizing:border-box;width:100%;max-width:520px;padding:14px;border-radius:14px;border:1px solid #f4c6d7;background:#fff8f2;color:#4a071b;font:16px Georgia,serif;resize:vertical"></textarea>
+     <button class="primary" id="saveAnswer" style="margin-top:12px">Send my answer ❤️</button>
+    </div>
+    <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+    <button class="secondary hidden" id="nextQuestion" style="margin-top:14px">Next question →</button>
+   </div>
   </section>
   <section class="final" id="final">
    <div class="eyebrow">One last thing...</div><h2>Keep blooming, Anshika.</h2>
@@ -278,6 +289,35 @@ resetGiftGame();
       });
     }
   });
+})();
+</script>
+
+<script>
+/* Anshika's personal 12-question quiz */
+(function(){
+ const questions=[
+  {round:'ROUND 1 · FUNNY',type:'mc',q:'Who is the bigger बच्चा between us? 😂',a:['Obviously you! 😂','No doubt, you!','Both of us!','Can’t say… I want peace! 😂']},
+  {round:'ROUND 1 · FUNNY',type:'mc',q:'After a fight, who says sorry first?',a:['You, obviously!','Me, because I love you.','Whoever gets hungry first.','Let’s just forget it and eat something! 😂']},
+  {round:'ROUND 1 · FUNNY',type:'mc',q:'Who demands more attention?',a:['You!','Me!','Both of us equally.','No comments! 😂']},
+  {round:'ROUND 2 · ROMANTIC',type:'mc',q:'What makes you smile instantly when you think of me?',a:['My cute smile.','My childish behaviour.','The way I care for you.','Everything about me! ❤️']},
+  {round:'ROUND 2 · ROMANTIC',type:'mc',q:'If we had a whole day together, what would you choose?',a:['A long drive.','Movies and lots of cuddles.','Exploring somewhere new.','Just spending time together and talking.']},
+  {round:'ROUND 2 · ROMANTIC',type:'mc',q:'When do you miss me the most?',a:['Before going to sleep.','When something exciting happens.','When there’s no one to annoy me! 😂','Every single moment. ❤️']},
+  {round:'ROUND 2 · ROMANTIC',type:'mc',q:'Achha batao, kisse zyada pyaar karti ho? 😂',a:['Mummy ❤️','Papa ❤️']},
+  {round:'ROUND 2 · ROMANTIC',type:'mc',q:'If you could make one wish for us, what would it be?',a:['More time together.','More adventures.','Never losing what we have.','A beautiful future together. ❤️']},
+  {round:'ROUND 3 · YOUR ANSWERS',type:'text',q:'Yaad hai hum pehli baar kab mile the?'},
+  {round:'ROUND 3 · YOUR ANSWERS',type:'text',q:'Batao, maine tumhe sabse pehla gift kya diya tha? 🎁'},
+  {round:'ROUND 3 · YOUR ANSWERS',type:'text',q:'Is duniya mein sabse bada drama-baaz kaun hai? 😂'},
+  {round:'ROUND 3 · YOUR ANSWERS',type:'text',q:'Achha sach-sach batao, sabse zyada pyaar kisse karti ho? ❤️'}
+ ];
+ let index=0;
+ const round=document.getElementById('quizRound'),progress=document.getElementById('quizProgress'),question=document.getElementById('question'),answers=document.getElementById('answers'),result=document.getElementById('quizResult'),next=document.getElementById('nextQuestion'),wrap=document.getElementById('openAnswerWrap'),input=document.getElementById('openAnswer'),save=document.getElementById('saveAnswer');
+ function render(){
+  const item=questions[index];round.textContent=item.round;progress.textContent='QUESTION '+(index+1)+' OF '+questions.length;question.textContent=item.q;answers.innerHTML='';result.textContent='';next.classList.add('hidden');wrap.classList.toggle('hidden',item.type!=='text');input.value='';
+  if(item.type==='mc'){item.a.forEach(option=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;b.addEventListener('click',()=>{[...answers.children].forEach(x=>x.disabled=true);result.textContent='Awww, answer noted! ❤️';next.classList.remove('hidden')});answers.appendChild(b)});}
+ }
+ save.addEventListener('click',()=>{if(!input.value.trim()){result.textContent='Write a little something for me first. ❤️';return}result.textContent='That answer is saved for this little moment. ❤️';next.classList.remove('hidden')});
+ next.addEventListener('click',()=>{index++;if(index<questions.length){render()}else{round.textContent='ALL DONE · WITH LOVE';progress.textContent='12 OF 12 QUESTIONS COMPLETED';question.textContent='You made it through all my questions! 🥹';answers.innerHTML='';wrap.classList.add('hidden');result.textContent='I hope these questions made you smile. Thank you for playing, Anshika. ❤️';next.classList.add('hidden')}});
+ render();
 })();
 </script>
 
