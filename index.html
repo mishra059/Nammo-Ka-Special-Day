@@ -18,9 +18,9 @@
 .chase-hint{color:#fff8f2;font-size:clamp(20px,3vw,25px);font-weight:bold;text-shadow:0 2px 10px #21000b,0 0 18px #e98aa9;margin:4px 0 18px;line-height:1.5}
 .chase-stage{height:300px;position:relative;overflow:hidden;border:1px solid #f5e6cc99;background:radial-gradient(ellipse at center,#d52d5a55,transparent 72%),linear-gradient(135deg,#5b0824,#26030f);border-radius:14px;box-shadow:inset 0 0 55px #16000b77,0 12px 30px #16000b44}
 .chase-gift,.chase-decoy,.chase-photo-decoy{position:absolute;width:70px;height:70px;border:1px solid #ffe8d6;border-radius:20px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;z-index:2}
-.chase-gift{left:calc(50% - 35px);top:calc(50% - 35px);background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;box-shadow:0 10px 28px #16000b88,0 0 22px #f4c6d777;transition:left .07s ease-out,top .07s ease-out,transform .07s ease-out}
-.chase-decoy{left:18%;top:25%;background:linear-gradient(135deg,#f4c6d7,#a51d43);font-size:32px;box-shadow:0 8px 20px #16000b66}
-.chase-photo-decoy{width:58px;height:58px;padding:3px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 7px 18px #16000b88}
+.chase-gift{left:calc(50% - 35px);top:calc(50% - 35px);background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;box-shadow:0 10px 28px #16000b88,0 0 22px #f4c6d777;transition:left .22s ease-out,top .22s ease-out,transform .22s ease-out}
+.chase-decoy{left:18%;top:25%;background:linear-gradient(135deg,#f4c6d7,#a51d43);font-size:32px;box-shadow:0 8px 20px #16000b66;transition:left .24s ease-out,top .24s ease-out,transform .24s ease-out}
+.chase-photo-decoy{width:58px;height:58px;padding:3px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 7px 18px #16000b88;transition:left .24s ease-out,top .24s ease-out,transform .24s ease-out}
 .chase-photo-decoy img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .chase-photo-decoy:nth-of-type(4){left:7%;top:8%}.chase-photo-decoy:nth-of-type(5){right:7%;top:12%}.chase-photo-decoy:nth-of-type(6){left:8%;bottom:9%}.chase-photo-decoy:nth-of-type(7){right:8%;bottom:8%}.chase-photo-decoy:nth-of-type(8){left:46%;top:7%}
 .chase-status{color:#fff0f4;font:13px Arial;letter-spacing:.04em;line-height:1.6;margin:17px 0 20px;text-shadow:0 1px 5px #16000b}
@@ -166,18 +166,19 @@ const questions=[['Who is more childish? 😂',['You','Me','Both of us']],['Who 
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
 
-// The Great Gift Escape: five catches, decoy hearts, faster escapes each time.
+// The Great Gift Escape: every target moves; only the gift counts.
 const chaseStage=document.getElementById('chaseStage');
 const chaseGift=document.getElementById('chaseGift');
 const chaseDecoy=document.getElementById('chaseDecoy');
 const photoDecoys=[...document.querySelectorAll('.chase-photo-decoy')];
+const movingDecoys=[chaseDecoy,...photoDecoys];
 const chaseHint=document.getElementById('chaseHint');
 const chaseStatus=document.getElementById('chaseStatus');
 const chaseBurst=document.getElementById('chaseBurst');
 const chasePrize=document.getElementById('chasePrize');
 const startChase=document.getElementById('startChase');
 const playAgain=document.getElementById('playAgain');
-let catches=0,chaseActive=false,gameWon=false,escapeTimer=null;
+let catches=0,chaseActive=false,gameWon=false,escapeTimer=null,decoyTimer=null;
 
 function placeInside(el){
   const pad=8;
@@ -187,14 +188,19 @@ function placeInside(el){
   el.style.top=(pad+Math.random()*(maxY-pad))+'px';
   el.style.transform='rotate('+(Math.random()*26-13)+'deg) scale('+(0.92+Math.random()*.18)+')';
 }
+function moveAllTargets(){
+  if(!chaseActive)return;
+  placeInside(chaseGift);
+  movingDecoys.forEach(placeInside);
+}
 function popBurst(){
   chaseBurst.classList.remove('pop');
   void chaseBurst.offsetWidth;
   chaseBurst.classList.add('pop');
 }
 function stopGame(){
-  clearInterval(escapeTimer);
-  escapeTimer=null;chaseActive=false;
+  clearInterval(escapeTimer);clearInterval(decoyTimer);
+  escapeTimer=null;decoyTimer=null;chaseActive=false;
 }
 function resetGiftGame(){
   stopGame();catches=0;gameWon=false;
@@ -210,10 +216,11 @@ function startGiftGame(){
   stopGame();catches=0;chaseActive=true;gameWon=false;
   chasePrize.classList.add('hidden');startChase.classList.add('hidden');
   chaseGift.hidden=false;chaseDecoy.hidden=false;photoDecoys.forEach(el=>el.hidden=false);
-  chaseHint.textContent="Catch the gift… and don't fall for the heart! 😂";
-  chaseStatus.textContent='The gift is getting quicker. Good luck, Nammo! 💗';
-  placeInside(chaseGift);
-  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},1250);
+  chaseHint.textContent="Catch the gift… and don't fall for the heart or photos! 😂";
+  chaseStatus.textContent='Everything is moving now! Only the gift counts. Good luck, Nammo! 💗';
+  moveAllTargets();
+  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},1150);
+  decoyTimer=setInterval(()=>{if(chaseActive)movingDecoys.forEach(placeInside)},1500);
 }
 function winGiftGame(){
   stopGame();gameWon=true;chaseGift.hidden=true;chaseDecoy.hidden=true;photoDecoys.forEach(el=>el.hidden=true);
@@ -228,24 +235,25 @@ chaseGift.addEventListener('click',()=>{
   if(catches>=5){winGiftGame();return;}
   const lines=['Aha! One catch… but I am still escaping! 😂','You got me! Don\'t celebrate yet! 😜','Not bad, Nammo… try catching me again! 💗','Just one more… if you can! 🙈'];
   chaseHint.textContent=lines[catches-1];
-  placeInside(chaseGift);
-  // Each successful catch shortens the automatic escape interval.
-  clearInterval(escapeTimer);
-  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},Math.max(420,1250-catches*190));
+  moveAllTargets();
+  clearInterval(escapeTimer);clearInterval(decoyTimer);
+  const speed=Math.max(430,1150-catches*150);
+  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},speed);
+  decoyTimer=setInterval(()=>{if(chaseActive)movingDecoys.forEach(placeInside)},Math.max(560,1500-catches*170));
 });
 function hitDecoy(kind){
   if(!chaseActive)return;
   catches=Math.max(0,catches-1);
   chaseHint.textContent=kind==='photo'?'Aww, that is your photo… but it is a decoy! 😂':'Oops! That heart was a decoy. 😂';
-  chaseStatus.textContent='Progress: '+catches+'/5 catches. Only the moving gift counts!';
+  chaseStatus.textContent='Progress: '+catches+'/5 catches. Only the gift counts!';
+  placeInside(kind==='heart'?chaseDecoy:photoDecoys.find(el=>el.matches(':active'))||chaseDecoy);
 }
 chaseDecoy.addEventListener('click',()=>hitDecoy('heart'));
 photoDecoys.forEach(el=>el.addEventListener('click',()=>hitDecoy('photo')));
 startChase.addEventListener('click',startGiftGame);
 playAgain.addEventListener('click',resetGiftGame);
-window.addEventListener('resize',()=>{if(chaseActive){placeInside(chaseGift)}});
+window.addEventListener('resize',()=>{if(chaseActive)moveAllTargets()});
 resetGiftGame();
-
 </script>
 
 <script>
