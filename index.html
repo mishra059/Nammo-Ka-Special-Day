@@ -168,7 +168,7 @@ const chaseBurst=document.getElementById('chaseBurst');
 const chasePrize=document.getElementById('chasePrize');
 const startChase=document.getElementById('startChase');
 const playAgain=document.getElementById('playAgain');
-let catches=0,playing=false,gameWon=false,escapeTimer=null,decoyTimer=null;
+let catches=0,chaseActive=false,gameWon=false,escapeTimer=null,decoyTimer=null;
 
 function placeInside(el){
   const pad=8;
@@ -185,7 +185,7 @@ function popBurst(){
 }
 function stopGame(){
   clearInterval(escapeTimer);clearInterval(decoyTimer);
-  escapeTimer=null;decoyTimer=null;playing=false;
+  escapeTimer=null;decoyTimer=null;chaseActive=false;
 }
 function resetGiftGame(){
   stopGame();catches=0;gameWon=false;
@@ -198,14 +198,14 @@ function resetGiftGame(){
   placeInside(chaseGift);
 }
 function startGiftGame(){
-  stopGame();catches=0;playing=true;gameWon=false;
+  stopGame();catches=0;chaseActive=true;gameWon=false;
   chasePrize.classList.add('hidden');startChase.classList.add('hidden');
   chaseGift.hidden=false;chaseDecoy.hidden=false;
-  chaseHint.textContent='Catch the gift… and don't fall for the heart! 😂';
+  chaseHint.textContent="Catch the gift… and don't fall for the heart! 😂";
   chaseStatus.textContent='The gift is getting quicker. Good luck, Nammo! 💗';
   placeInside(chaseGift);placeInside(chaseDecoy);
-  escapeTimer=setInterval(()=>{if(playing)placeInside(chaseGift)},1250);
-  decoyTimer=setInterval(()=>{if(playing)placeInside(chaseDecoy)},1750);
+  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},1250);
+  decoyTimer=setInterval(()=>{if(chaseActive)placeInside(chaseDecoy)},1750);
 }
 function winGiftGame(){
   stopGame();gameWon=true;chaseGift.hidden=true;chaseDecoy.hidden=true;
@@ -215,7 +215,7 @@ function winGiftGame(){
   for(let i=0;i<14;i++)setTimeout(petal,i*75);
 }
 chaseGift.addEventListener('click',()=>{
-  if(!playing||gameWon)return;
+  if(!chaseActive||gameWon)return;
   catches++;popBurst();
   if(catches>=5){winGiftGame();return;}
   const lines=['Aha! One catch… but I am still escaping! 😂','You got me! Don\'t celebrate yet! 😜','Not bad, Nammo… try catching me again! 💗','Just one more… if you can! 🙈'];
@@ -223,16 +223,16 @@ chaseGift.addEventListener('click',()=>{
   placeInside(chaseGift);
   // Each successful catch shortens the automatic escape interval.
   clearInterval(escapeTimer);
-  escapeTimer=setInterval(()=>{if(playing)placeInside(chaseGift)},Math.max(420,1250-catches*190));
+  escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},Math.max(420,1250-catches*190));
 });
 chaseDecoy.addEventListener('click',()=>{
-  if(!playing)return;
+  if(!chaseActive)return;
   chaseHint.textContent='That was only a decoy, Nammo! 😂 The real gift is the other one!';
   placeInside(chaseDecoy);placeInside(chaseGift);
 });
 startChase.addEventListener('click',startGiftGame);
 playAgain.addEventListener('click',resetGiftGame);
-window.addEventListener('resize',()=>{if(playing){placeInside(chaseGift);placeInside(chaseDecoy)}});
+window.addEventListener('resize',()=>{if(chaseActive){placeInside(chaseGift);placeInside(chaseDecoy)}});
 resetGiftGame();
 
 </script>
