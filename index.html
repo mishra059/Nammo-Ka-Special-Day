@@ -13,17 +13,24 @@
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo{padding:7px 7px 13px}.photo span{font-size:13px}.section{padding:58px 0}.timebox{min-width:75px}.timebox strong{font-size:25px}.letter{font-size:15px}.music{font-size:12px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.wrap{padding:16px}}
 
-.chase{max-width:720px;margin:0 auto;text-align:center;padding:24px;border:1px solid #f5e6cc55;background:linear-gradient(145deg,#ffffff0d,#ffffff03)}
-.chase-hint{color:#fff8f2;font-size:clamp(20px,3vw,25px);font-weight:bold;text-shadow:0 2px 10px #21000b,0 0 18px #e98aa9;margin:4px 0 18px;line-height:1.45}
-.chase-stage{height:280px;position:relative;overflow:hidden;border:1px solid #f5e6cc88;background:radial-gradient(ellipse at center,#d52d5a45,transparent 72%),linear-gradient(135deg,#5b0824aa,#26030f99);border-radius:12px;box-shadow:inset 0 0 45px #16000b55,0 12px 30px #16000b44}
-.chase-gift{position:absolute;left:calc(50% - 34px);top:calc(50% - 34px);width:72px;height:72px;border:1px solid #ffe8d6;border-radius:20px;background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;cursor:pointer;box-shadow:0 10px 28px #16000b88,0 0 20px #f4c6d755;touch-action:manipulation;transition:left .09s ease-out,top .09s ease-out,transform .09s ease-out;z-index:2}
-.chase-gift:focus-visible{outline:3px solid var(--champagne);outline-offset:4px}
-.chase-count{font:12px Arial;letter-spacing:.12em;color:#e6c5d0;margin:18px 0}
-.chase-prize{max-width:520px;margin:22px auto 0;padding:24px;background:var(--ivory);color:#4b2030;animation:appear .5s}
+
+.chase{max-width:760px;margin:0 auto;text-align:center;padding:25px;border:1px solid #f5e6cc66;background:linear-gradient(145deg,#ffffff12,#ffffff04);border-radius:18px}
+.chase-hint{color:#fff8f2;font-size:clamp(20px,3vw,25px);font-weight:bold;text-shadow:0 2px 10px #21000b,0 0 18px #e98aa9;margin:4px 0 18px;line-height:1.5}
+.chase-stage{height:300px;position:relative;overflow:hidden;border:1px solid #f5e6cc99;background:radial-gradient(ellipse at center,#d52d5a55,transparent 72%),linear-gradient(135deg,#5b0824,#26030f);border-radius:14px;box-shadow:inset 0 0 55px #16000b77,0 12px 30px #16000b44}
+.chase-gift,.chase-decoy{position:absolute;width:70px;height:70px;border:1px solid #ffe8d6;border-radius:20px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;z-index:2}
+.chase-gift{left:calc(50% - 35px);top:calc(50% - 35px);background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;box-shadow:0 10px 28px #16000b88,0 0 22px #f4c6d777;transition:left .07s ease-out,top .07s ease-out,transform .07s ease-out}
+.chase-decoy{left:18%;top:25%;background:linear-gradient(135deg,#f4c6d7,#a51d43);font-size:32px;box-shadow:0 8px 20px #16000b66;transition:left .12s,top .12s}
+.chase-status{color:#fff0f4;font:13px Arial;letter-spacing:.04em;line-height:1.6;margin:17px 0 20px;text-shadow:0 1px 5px #16000b}
+.chase-burst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;opacity:0;pointer-events:none}
+.chase-burst.pop{animation:burst .45s ease-out}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+.chase-prize{max-width:540px;margin:22px auto 0;padding:26px;background:var(--ivory);color:#4b2030;animation:appear .5s;border-radius:8px}
 .chase-prize h3{font-size:28px;color:#8d1637;margin:8px}
-.chase-prize p{line-height:1.7}
-.prize-heart{font-size:36px;color:#b51f45}
-@media(prefers-reduced-motion:reduce){.chase-gift{transition:none}}
+.chase-prize p{line-height:1.8}
+.prize-heart{font-size:30px;color:#b51f45}
+@media(max-width:700px){.chase{padding:16px}.chase-stage{height:260px}.chase-gift,.chase-decoy{width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.chase-gift,.chase-decoy{transition:none}}
+
 
 </style>
 </head>
@@ -60,19 +67,22 @@
   </section>
   
 <section class="section" id="gift-game">
-<h2 class="section-title">Catch your <em>surprise</em> 🎁</h2>
-<p class="subtitle">I have a little gift for you… but first, you have to catch it! Try tapping the gift. 😈❤️</p>
+<h2 class="section-title">The <em>great gift escape</em> 🎁</h2>
+<p class="subtitle">Nammo, your birthday gift is being a little naughty today. Catch the real gift… but don't get distracted by the decoys! 😂❤️</p>
 <div class="chase" id="chase">
-  <div class="chase-hint" id="chaseHint" aria-live="polite">Come on, Nammo… catch me if you can! 😂</div>
+  <div class="chase-hint" id="chaseHint" aria-live="polite">Ready, Nammo? The gift is trying to escape! 😈</div>
   <div class="chase-stage" id="chaseStage">
-    <button class="chase-gift" id="chaseGift" type="button" aria-label="Catch the moving gift">🎁</button>
+    <div class="chase-burst" id="chaseBurst" aria-hidden="true">✨</div>
+    <button class="chase-gift" id="chaseGift" type="button" aria-label="Catch the real birthday gift">🎁</button>
+    <button class="chase-decoy" id="chaseDecoy" type="button" aria-label="Distracting heart">💗</button>
   </div>
-  <button class="btn hidden" id="claimGift" type="button">Okay, you win. Open your gift ❤️</button>
+  <div class="chase-status" id="chaseStatus" aria-live="polite">Catch the gift five times to unlock your surprise.</div>
+  <button class="btn" id="startChase" type="button">I'm ready! 😎</button>
   <div class="chase-prize hidden" id="chasePrize" aria-live="polite">
-    <div class="prize-heart">♥</div>
-    <h3>You caught it! 🎉</h3>
-    <p>Your real gift is a reminder that you deserve all the love, happiness and beautiful things life has to offer. Happy Birthday, Anshika! ❤️</p>
-    <button class="btn" id="playAgain" type="button">Play again ✨</button>
+    <div class="prize-heart">♥ ✨ ♥</div>
+    <h3>You caught your surprise! 🎉</h3>
+    <p>Okay, Nammo… you win! 😂❤️ Your real gift is this reminder: you deserve a life full of love, laughter, beautiful surprises and every happiness your heart wishes for.</p>
+    <button class="btn" id="playAgain" type="button">One more round? 😜</button>
   </div>
 </div>
 </section>
@@ -148,67 +158,82 @@ const questions=[['Who is more childish? 😂',['You','Me','Both of us']],['Who 
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
 
-// Gift-catching mini game: count taps reliably on mouse, touch and keyboard.
-const chaseStage = document.getElementById('chaseStage');
-const chaseGift = document.getElementById('chaseGift');
-const chaseHint = document.getElementById('chaseHint');
-const chaseCount = document.getElementById('chaseCount');
-const chasePrize = document.getElementById('chasePrize');
-const playAgain = document.getElementById('playAgain');
-let giftCatches = 0;
-let gameFinished = false;
+// The Great Gift Escape: five catches, decoy hearts, faster escapes each time.
+const chaseStage=document.getElementById('chaseStage');
+const chaseGift=document.getElementById('chaseGift');
+const chaseDecoy=document.getElementById('chaseDecoy');
+const chaseHint=document.getElementById('chaseHint');
+const chaseStatus=document.getElementById('chaseStatus');
+const chaseBurst=document.getElementById('chaseBurst');
+const chasePrize=document.getElementById('chasePrize');
+const startChase=document.getElementById('startChase');
+const playAgain=document.getElementById('playAgain');
+let catches=0,playing=false,gameWon=false,escapeTimer=null,decoyTimer=null;
 
-function moveChaseGift() {
-  const pad = 12;
-  const maxX = Math.max(pad, chaseStage.clientWidth - chaseGift.offsetWidth - pad);
-  const maxY = Math.max(pad, chaseStage.clientHeight - chaseGift.offsetHeight - pad);
-  chaseGift.style.left = (pad + Math.random() * (maxX - pad)) + 'px';
-  chaseGift.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
-  chaseGift.style.transform = 'rotate(' + (Math.random() * 18 - 9) + 'deg)';
+function placeInside(el){
+  const pad=8;
+  const maxX=Math.max(pad,chaseStage.clientWidth-el.offsetWidth-pad);
+  const maxY=Math.max(pad,chaseStage.clientHeight-el.offsetHeight-pad);
+  el.style.left=(pad+Math.random()*(maxX-pad))+'px';
+  el.style.top=(pad+Math.random()*(maxY-pad))+'px';
+  el.style.transform='rotate('+(Math.random()*26-13)+'deg) scale('+(0.92+Math.random()*.18)+')';
 }
-
-function resetChase() {
-  giftCatches = 0;
-  gameFinished = false;
-  chaseHint.textContent = 'Come on, Nammo… catch me if you can! 😂';
-  chaseGift.hidden = false;
+function popBurst(){
+  chaseBurst.classList.remove('pop');
+  void chaseBurst.offsetWidth;
+  chaseBurst.classList.add('pop');
+}
+function stopGame(){
+  clearInterval(escapeTimer);clearInterval(decoyTimer);
+  escapeTimer=null;decoyTimer=null;playing=false;
+}
+function resetGiftGame(){
+  stopGame();catches=0;gameWon=false;
+  chaseGift.hidden=false;chaseDecoy.hidden=true;
   chasePrize.classList.add('hidden');
-  moveChaseGift();
+  chaseHint.textContent='Ready, Nammo? The gift is trying to escape! 😈';
+  chaseStatus.textContent='Catch the gift five times to unlock your surprise.';
+  startChase.classList.remove('hidden');
+  startChase.textContent='I\\'m ready! 😎';
+  placeInside(chaseGift);
 }
-
-function catchGift(event) {
-  if (event) event.preventDefault();
-  if (gameFinished) return;
-
-  giftCatches += 1;
-
-  if (giftCatches < 5) {
-    const messages = [
-      'Hehe! Too slow, Nammo! 😂',
-      'Oops… I slipped away! 💗',
-      'Nearly got me! Try again! 😜',
-      'Last chance… maybe! 🙈'
-    ];
-    chaseHint.textContent = messages[giftCatches - 1];
-    moveChaseGift();
-  } else {
-    gameFinished = true;
-    chaseGift.hidden = true;
-    chaseHint.textContent = 'Okay okay… you caught me! 🥹';
-    chasePrize.classList.remove('hidden');
-    for (let i = 0; i < 10; i++) setTimeout(petal, i * 90);
-  }
+function startGiftGame(){
+  stopGame();catches=0;playing=true;gameWon=false;
+  chasePrize.classList.add('hidden');startChase.classList.add('hidden');
+  chaseGift.hidden=false;chaseDecoy.hidden=false;
+  chaseHint.textContent='Catch the gift… and don't fall for the heart! 😂';
+  chaseStatus.textContent='The gift is getting quicker. Good luck, Nammo! 💗';
+  placeInside(chaseGift);placeInside(chaseDecoy);
+  escapeTimer=setInterval(()=>{if(playing)placeInside(chaseGift)},1250);
+  decoyTimer=setInterval(()=>{if(playing)placeInside(chaseDecoy)},1750);
 }
-
-chaseGift.addEventListener('pointerdown', catchGift);
-chaseGift.addEventListener('keydown', function(event) {
-  if (event.key === 'Enter' || event.key === ' ') catchGift(event);
+function winGiftGame(){
+  stopGame();gameWon=true;chaseGift.hidden=true;chaseDecoy.hidden=true;
+  chaseHint.textContent='You did it, Nammo! The gift is all yours! 🥹';
+  chaseStatus.textContent='Surprise unlocked. ❤️';
+  chasePrize.classList.remove('hidden');
+  for(let i=0;i<14;i++)setTimeout(petal,i*75);
+}
+chaseGift.addEventListener('click',()=>{
+  if(!playing||gameWon)return;
+  catches++;popBurst();
+  if(catches>=5){winGiftGame();return;}
+  const lines=['Aha! One catch… but I am still escaping! 😂','You got me! Don\\'t celebrate yet! 😜','Not bad, Nammo… try catching me again! 💗','Just one more… if you can! 🙈'];
+  chaseHint.textContent=lines[catches-1];
+  placeInside(chaseGift);
+  // Each successful catch shortens the automatic escape interval.
+  clearInterval(escapeTimer);
+  escapeTimer=setInterval(()=>{if(playing)placeInside(chaseGift)},Math.max(420,1250-catches*190));
 });
-playAgain.addEventListener('click', resetChase);
-window.addEventListener('resize', function() {
-  if (!gameFinished) moveChaseGift();
+chaseDecoy.addEventListener('click',()=>{
+  if(!playing)return;
+  chaseHint.textContent='That was only a decoy, Nammo! 😂 The real gift is the other one!';
+  placeInside(chaseDecoy);placeInside(chaseGift);
 });
-resetChase();
+startChase.addEventListener('click',startGiftGame);
+playAgain.addEventListener('click',resetGiftGame);
+window.addEventListener('resize',()=>{if(playing){placeInside(chaseGift);placeInside(chaseDecoy)}});
+resetGiftGame();
 
 </script>
 </body>
