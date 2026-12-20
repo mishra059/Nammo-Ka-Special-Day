@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#4a071b;--pink:#f4c6d7;--rose:#b51f45;--lav:#f5e6cc;--gold:#f5e6cc;--cream:#fff8f2}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 10%,#800f2f 0,transparent 38%),radial-gradient(ellipse at 85% 45%,#6e0b29 0,transparent 38%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}button{font:inherit}.stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff;animation:twinkle 2.4s infinite alternate}.petal{position:absolute;top:-30px;font-size:18px;animation:fall linear forwards;opacity:.8}@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes glow{50%{text-shadow:0 0 22px #f4c6d7,0 0 48px #f5e6cc}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.wrap{position:relative;z-index:1;max-width:1050px;margin:auto;padding:24px}.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 18px}.hero-card{max-width:760px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:20px 0;color:#fff;animation:glow 3s infinite}.hero p{font-size:clamp(17px,2.7vw,22px);line-height:1.7;color:#f4dce4}.primary,.secondary{border:1px solid #f5e6cc;border-radius:999px;padding:14px 25px;color:#fff;background:linear-gradient(120deg,#a51d43,#6e0b29);cursor:pointer;box-shadow:0 8px 30px #a51d4344;transition:.25s}.primary:hover,.secondary:hover{transform:translateY(-3px);filter:brightness(1.15)}.secondary{background:#ffffff12;border-color:#ffffff55}.music{position:fixed;right:16px;bottom:16px;z-index:5;background:#4a071be8;border:1px solid #ffffff38;border-radius:999px;padding:10px 15px;color:#fff;backdrop-filter:blur(12px);cursor:pointer}.section{padding:78px 0;scroll-margin-top:25px}.section h2{text-align:center;font-size:clamp(30px,5vw,48px);color:#f5e6cc;margin:0 0 14px}.sub{text-align:center;color:#e6c5d0;line-height:1.7;margin:0 auto 34px;max-width:650px}.hidden{display:none!important}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo{padding:11px 11px 18px;background:#fff;color:#4b2030;transform:rotate(var(--rot));box-shadow:0 12px 30px #0005;cursor:pointer;transition:.3s}.photo:hover{transform:rotate(0) translateY(-8px) scale(1.03);z-index:2}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#ead6dc}.photo span{display:block;text-align:center;padding-top:12px;font-style:italic}.counter{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}.timebox{min-width:105px;padding:18px 12px;text-align:center;border:1px solid #ffffff35;background:#ffffff0b;border-radius:18px;backdrop-filter:blur(8px)}.timebox strong{display:block;font: bold 32px Arial;color:#ffd0e6}.timebox span{font:11px Arial;letter-spacing:.14em;color:#cda8b5}.note{text-align:center;color:#cda8b5;font:12px Arial}.gift-area{text-align:center}.gift{position:relative;width:150px;height:125px;margin:38px auto 22px;cursor:pointer;animation:float 2.5s ease-in-out infinite}.gift .box{position:absolute;bottom:0;left:10px;width:130px;height:88px;border-radius:8px;background:linear-gradient(135deg,#c62b53,#760b2b);box-shadow:0 15px 40px #c62b5344}.gift .lid{position:absolute;top:22px;left:0;width:150px;height:30px;border-radius:7px;background:linear-gradient(135deg,#f0b9a0,#bd6d55);transition:.6s;z-index:2}.gift .ribbon{position:absolute;left:66px;top:22px;width:18px;height:103px;background:#f5e6cc;z-index:3}.gift .bow{position:absolute;top:0;left:51px;color:#f5e6cc;font-size:36px;z-index:4}.gift.open .lid{transform:translateY(-55px) rotate(-12deg)}.gift-message{max-width:650px;margin:20px auto;padding:25px;border:1px solid #ffffff35;border-radius:20px;background:#ffffff0b;font-size:22px;line-height:1.6;animation:rise .7s}.letter{max-width:800px;margin:auto;padding:clamp(22px,5vw,48px);background:linear-gradient(135deg,#fff5e9,#fff8f2);color:#56334c;border-radius:4px;box-shadow:0 20px 70px #0006;line-height:1.85;font-size:17px;white-space:pre-line}.letter .sign{text-align:right;font-style:italic;color:#9b2547}.quiz-card{max-width:650px;margin:auto;text-align:center;padding:28px;border:1px solid #ffffff30;border-radius:22px;background:#ffffff0b}.quiz-card h3{font-size:25px;color:#ffe0ef}.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.answer{border:1px solid #ffffff4d;background:#ffffff12;color:#fff;padding:12px 18px;border-radius:999px;cursor:pointer}.answer:hover{background:#a51d43}.quiz-result{min-height:28px;color:#f5e6cc;margin-top:20px}.final{text-align:center;padding:110px 12px 130px}.final h2{font-size:clamp(35px,7vw,70px);animation:glow 3s infinite}.final p{font-size:20px;line-height:1.8;color:#f3dce4}.heart{font-size:42px;animation:float 2s infinite}.footer{text-align:center;color:#c69aaa;font:12px Arial;padding:20px}.lightbox{position:fixed;inset:0;background:#080510ee;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.lightbox img{max-width:min(90vw,700px);max-height:82vh;object-fit:contain;border:8px solid #fff}.lightbox button{position:absolute;top:20px;right:20px;background:#fff;color:#321;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}.nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font:12px Arial;letter-spacing:.08em}.nav a{color:#e8d5f2;text-decoration:none;border-bottom:1px solid #ffffff35;padding:8px}.intro{font-size:18px;line-height:1.7}
+.wrap{position:relative;z-index:1;max-width:1050px;margin:auto;padding:24px}.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 18px}.hero-card{max-width:760px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:20px 0;color:#fff;animation:glow 3s infinite}.hero p{font-size:clamp(17px,2.7vw,22px);line-height:1.7;color:#f4dce4}.primary,.secondary{border:1px solid #f5e6cc;border-radius:999px;padding:14px 25px;color:#fff;background:linear-gradient(120deg,#a51d43,#6e0b29);cursor:pointer;box-shadow:0 8px 30px #a51d4344;transition:.25s}.primary:hover,.secondary:hover{transform:translateY(-3px);filter:brightness(1.15)}.secondary{background:#ffffff12;border-color:#ffffff55}.music{position:fixed;right:16px;bottom:16px;z-index:5;background:#4a071be8;border:1px solid #ffffff38;border-radius:999px;padding:10px 15px;color:#fff;backdrop-filter:blur(12px);cursor:pointer}.section{padding:78px 0;scroll-margin-top:25px}.section h2{text-align:center;font-size:clamp(30px,5vw,48px);color:#f5e6cc;margin:0 0 14px}.sub{text-align:center;color:#e6c5d0;line-height:1.7;margin:0 auto 34px;max-width:650px}.hidden{display:none!important}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo{padding:11px 11px 18px;background:#fff;color:#4b2030;transform:rotate(var(--rot));box-shadow:0 12px 30px #0005;cursor:pointer;transition:.3s}.photo:hover{transform:rotate(0) translateY(-8px) scale(1.03);z-index:2}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#ead6dc}.photo span{display:block;text-align:center;padding-top:12px;font-style:italic}.counter{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}.timebox{min-width:105px;padding:18px 12px;text-align:center;border:1px solid #ffffff35;background:#ffffff0b;border-radius:18px;backdrop-filter:blur(8px)}.timebox strong{display:block;font: bold 32px Arial;color:#ffd0e6}.timebox span{font:11px Arial;letter-spacing:.14em;color:#cda8b5}.note{text-align:center;color:#cda8b5;font:12px Arial}.gift-area{text-align:center}.gift{position:relative;width:150px;height:125px;margin:38px auto 22px;cursor:pointer;animation:float 2.5s ease-in-out infinite}.gift .box{position:absolute;bottom:0;left:10px;width:130px;height:88px;border-radius:8px;background:linear-gradient(135deg,#c62b53,#760b2b);box-shadow:0 15px 40px #c62b5344}.gift .lid{position:absolute;top:22px;left:0;width:150px;height:30px;border-radius:7px;background:linear-gradient(135deg,#f0b9a0,#bd6d55);transition:.6s;z-index:2}.gift .ribbon{position:absolute;left:66px;top:22px;width:18px;height:103px;background:#f5e6cc;z-index:3}.gift .bow{position:absolute;top:0;left:51px;color:#f5e6cc;font-size:36px;z-index:4}.gift.open .lid{transform:translateY(-55px) rotate(-12deg)}.gift-message{max-width:650px;margin:20px auto;padding:25px;border:1px solid #f5e6cc99;border-radius:20px;background:linear-gradient(135deg,#7d1233ee,#4a071bee);color:#fff8f2;font-size:22px;line-height:1.6;text-shadow:0 1px 3px #25000d;box-shadow:0 12px 35px #16000b55;animation:rise .7s}.letter{max-width:800px;margin:auto;padding:clamp(22px,5vw,48px);background:linear-gradient(135deg,#fff5e9,#fff8f2);color:#56334c;border-radius:4px;box-shadow:0 20px 70px #0006;line-height:1.85;font-size:17px;white-space:pre-line}.letter .sign{text-align:right;font-style:italic;color:#9b2547}.quiz-card{max-width:650px;margin:auto;text-align:center;padding:28px;border:1px solid #ffffff30;border-radius:22px;background:#ffffff0b}.quiz-card h3{font-size:25px;color:#ffe0ef}.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.answer{border:1px solid #ffffff4d;background:#ffffff12;color:#fff;padding:12px 18px;border-radius:999px;cursor:pointer}.answer:hover{background:#a51d43}.quiz-result{min-height:28px;color:#f5e6cc;margin-top:20px}.final{text-align:center;padding:110px 12px 130px}.final h2{font-size:clamp(35px,7vw,70px);animation:glow 3s infinite}.final p{font-size:20px;line-height:1.8;color:#f3dce4}.heart{font-size:42px;animation:float 2s infinite}.footer{text-align:center;color:#c69aaa;font:12px Arial;padding:20px}.lightbox{position:fixed;inset:0;background:#080510ee;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.lightbox img{max-width:min(90vw,700px);max-height:82vh;object-fit:contain;border:8px solid #fff}.lightbox button{position:absolute;top:20px;right:20px;background:#fff;color:#321;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}.nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font:12px Arial;letter-spacing:.08em}.nav a{color:#e8d5f2;text-decoration:none;border-bottom:1px solid #ffffff35;padding:8px}.intro{font-size:18px;line-height:1.7}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo{padding:7px 7px 13px}.photo span{font-size:13px}.section{padding:58px 0}.timebox{min-width:75px}.timebox strong{font-size:25px}.letter{font-size:15px}.music{font-size:12px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.wrap{padding:16px}}
 
@@ -17,18 +17,21 @@
 .chase{max-width:760px;margin:0 auto;text-align:center;padding:25px;border:1px solid #f5e6cc66;background:linear-gradient(145deg,#ffffff12,#ffffff04);border-radius:18px}
 .chase-hint{color:#fff8f2;font-size:clamp(20px,3vw,25px);font-weight:bold;text-shadow:0 2px 10px #21000b,0 0 18px #e98aa9;margin:4px 0 18px;line-height:1.5}
 .chase-stage{height:300px;position:relative;overflow:hidden;border:1px solid #f5e6cc99;background:radial-gradient(ellipse at center,#d52d5a55,transparent 72%),linear-gradient(135deg,#5b0824,#26030f);border-radius:14px;box-shadow:inset 0 0 55px #16000b77,0 12px 30px #16000b44}
-.chase-gift,.chase-decoy{position:absolute;width:70px;height:70px;border:1px solid #ffe8d6;border-radius:20px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;z-index:2}
+.chase-gift,.chase-decoy,.chase-photo-decoy{position:absolute;width:70px;height:70px;border:1px solid #ffe8d6;border-radius:20px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;z-index:2}
 .chase-gift{left:calc(50% - 35px);top:calc(50% - 35px);background:linear-gradient(135deg,#c92b55,#700b2b);font-size:40px;box-shadow:0 10px 28px #16000b88,0 0 22px #f4c6d777;transition:left .07s ease-out,top .07s ease-out,transform .07s ease-out}
-.chase-decoy{left:18%;top:25%;background:linear-gradient(135deg,#f4c6d7,#a51d43);font-size:32px;box-shadow:0 8px 20px #16000b66;transition:left .12s,top .12s}
+.chase-decoy{left:18%;top:25%;background:linear-gradient(135deg,#f4c6d7,#a51d43);font-size:32px;box-shadow:0 8px 20px #16000b66}
+.chase-photo-decoy{width:58px;height:58px;padding:3px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 7px 18px #16000b88}
+.chase-photo-decoy img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.chase-photo-decoy:nth-of-type(4){left:7%;top:8%}.chase-photo-decoy:nth-of-type(5){right:7%;top:12%}.chase-photo-decoy:nth-of-type(6){left:8%;bottom:9%}.chase-photo-decoy:nth-of-type(7){right:8%;bottom:8%}.chase-photo-decoy:nth-of-type(8){left:46%;top:7%}
 .chase-status{color:#fff0f4;font:13px Arial;letter-spacing:.04em;line-height:1.6;margin:17px 0 20px;text-shadow:0 1px 5px #16000b}
 .chase-burst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;opacity:0;pointer-events:none}
 .chase-burst.pop{animation:burst .45s ease-out}
 @keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
-.chase-prize{max-width:540px;margin:22px auto 0;padding:26px;background:var(--ivory);color:#4b2030;animation:appear .5s;border-radius:8px}
-.chase-prize h3{font-size:28px;color:#8d1637;margin:8px}
+.chase-prize{max-width:540px;margin:22px auto 0;padding:26px;background:#fff8f2;color:#56334c;animation:appear .5s;border-radius:8px;box-shadow:0 12px 35px #16000b55}
+.chase-prize h3{font-size:28px;color:#8d1637;margin:8px}.chase-prize p{color:#56334c}.chase-prize .btn{color:#fff}
 .chase-prize p{line-height:1.8}
 .prize-heart{font-size:30px;color:#b51f45}
-@media(max-width:700px){.chase{padding:16px}.chase-stage{height:260px}.chase-gift,.chase-decoy{width:62px;height:62px}}
+@media(max-width:700px){.chase{padding:16px}.chase-stage{height:260px}.chase-gift,.chase-decoy{width:62px;height:62px}.chase-photo-decoy{width:49px;height:49px}}
 @media(prefers-reduced-motion:reduce){.chase-gift,.chase-decoy{transition:none}}
 
 
@@ -75,6 +78,11 @@
     <div class="chase-burst" id="chaseBurst" aria-hidden="true">✨</div>
     <button class="chase-gift" id="chaseGift" type="button" aria-label="Catch the real birthday gift">🎁</button>
     <button class="chase-decoy" id="chaseDecoy" type="button" aria-label="Distracting heart">💗</button>
+    <button class="chase-photo-decoy" type="button" aria-label="Photo decoy 1"><img src="gallery/photo-1.webp" alt=""></button>
+    <button class="chase-photo-decoy" type="button" aria-label="Photo decoy 2"><img src="gallery/photo-2.webp" alt=""></button>
+    <button class="chase-photo-decoy" type="button" aria-label="Photo decoy 3"><img src="gallery/photo-3.webp" alt=""></button>
+    <button class="chase-photo-decoy" type="button" aria-label="Photo decoy 4"><img src="gallery/photo-4.webp" alt=""></button>
+    <button class="chase-photo-decoy" type="button" aria-label="Photo decoy 5"><img src="gallery/photo-5.webp" alt=""></button>
   </div>
   <div class="chase-status" id="chaseStatus" aria-live="polite">Catch the gift five times to unlock your surprise.</div>
   <button class="btn" id="startChase" type="button">I'm ready! 😎</button>
@@ -162,13 +170,14 @@ document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior
 const chaseStage=document.getElementById('chaseStage');
 const chaseGift=document.getElementById('chaseGift');
 const chaseDecoy=document.getElementById('chaseDecoy');
+const photoDecoys=[...document.querySelectorAll('.chase-photo-decoy')];
 const chaseHint=document.getElementById('chaseHint');
 const chaseStatus=document.getElementById('chaseStatus');
 const chaseBurst=document.getElementById('chaseBurst');
 const chasePrize=document.getElementById('chasePrize');
 const startChase=document.getElementById('startChase');
 const playAgain=document.getElementById('playAgain');
-let catches=0,chaseActive=false,gameWon=false,escapeTimer=null,decoyTimer=null;
+let catches=0,chaseActive=false,gameWon=false,escapeTimer=null;
 
 function placeInside(el){
   const pad=8;
@@ -184,12 +193,12 @@ function popBurst(){
   chaseBurst.classList.add('pop');
 }
 function stopGame(){
-  clearInterval(escapeTimer);clearInterval(decoyTimer);
-  escapeTimer=null;decoyTimer=null;chaseActive=false;
+  clearInterval(escapeTimer);
+  escapeTimer=null;chaseActive=false;
 }
 function resetGiftGame(){
   stopGame();catches=0;gameWon=false;
-  chaseGift.hidden=false;chaseDecoy.hidden=true;
+  chaseGift.hidden=false;chaseDecoy.hidden=true;photoDecoys.forEach(el=>el.hidden=true);
   chasePrize.classList.add('hidden');
   chaseHint.textContent='Ready, Nammo? The gift is trying to escape! 😈';
   chaseStatus.textContent='Catch the gift five times to unlock your surprise.';
@@ -200,15 +209,14 @@ function resetGiftGame(){
 function startGiftGame(){
   stopGame();catches=0;chaseActive=true;gameWon=false;
   chasePrize.classList.add('hidden');startChase.classList.add('hidden');
-  chaseGift.hidden=false;chaseDecoy.hidden=false;
+  chaseGift.hidden=false;chaseDecoy.hidden=false;photoDecoys.forEach(el=>el.hidden=false);
   chaseHint.textContent="Catch the gift… and don't fall for the heart! 😂";
   chaseStatus.textContent='The gift is getting quicker. Good luck, Nammo! 💗';
-  placeInside(chaseGift);placeInside(chaseDecoy);
+  placeInside(chaseGift);
   escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},1250);
-  decoyTimer=setInterval(()=>{if(chaseActive)placeInside(chaseDecoy)},1750);
 }
 function winGiftGame(){
-  stopGame();gameWon=true;chaseGift.hidden=true;chaseDecoy.hidden=true;
+  stopGame();gameWon=true;chaseGift.hidden=true;chaseDecoy.hidden=true;photoDecoys.forEach(el=>el.hidden=true);
   chaseHint.textContent='You did it, Nammo! The gift is all yours! 🥹';
   chaseStatus.textContent='Surprise unlocked. ❤️';
   chasePrize.classList.remove('hidden');
@@ -225,14 +233,17 @@ chaseGift.addEventListener('click',()=>{
   clearInterval(escapeTimer);
   escapeTimer=setInterval(()=>{if(chaseActive)placeInside(chaseGift)},Math.max(420,1250-catches*190));
 });
-chaseDecoy.addEventListener('click',()=>{
+function hitDecoy(kind){
   if(!chaseActive)return;
-  chaseHint.textContent='That was only a decoy, Nammo! 😂 The real gift is the other one!';
-  placeInside(chaseDecoy);placeInside(chaseGift);
-});
+  catches=Math.max(0,catches-1);
+  chaseHint.textContent=kind==='photo'?'Aww, that is your photo… but it is a decoy! 😂':'Oops! That heart was a decoy. 😂';
+  chaseStatus.textContent='Progress: '+catches+'/5 catches. Only the moving gift counts!';
+}
+chaseDecoy.addEventListener('click',()=>hitDecoy('heart'));
+photoDecoys.forEach(el=>el.addEventListener('click',()=>hitDecoy('photo')));
 startChase.addEventListener('click',startGiftGame);
 playAgain.addEventListener('click',resetGiftGame);
-window.addEventListener('resize',()=>{if(chaseActive){placeInside(chaseGift);placeInside(chaseDecoy)}});
+window.addEventListener('resize',()=>{if(chaseActive){placeInside(chaseGift)}});
 resetGiftGame();
 
 </script>
