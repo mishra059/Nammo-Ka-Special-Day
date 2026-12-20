@@ -194,7 +194,7 @@ function resetGiftGame(){
   chaseHint.textContent='Ready, Nammo? The gift is trying to escape! 😈';
   chaseStatus.textContent='Catch the gift five times to unlock your surprise.';
   startChase.classList.remove('hidden');
-  startChase.textContent='I\\'m ready! 😎';
+  startChase.textContent='I\'m ready! 😎';
   placeInside(chaseGift);
 }
 function startGiftGame(){
@@ -218,7 +218,7 @@ chaseGift.addEventListener('click',()=>{
   if(!playing||gameWon)return;
   catches++;popBurst();
   if(catches>=5){winGiftGame();return;}
-  const lines=['Aha! One catch… but I am still escaping! 😂','You got me! Don\\'t celebrate yet! 😜','Not bad, Nammo… try catching me again! 💗','Just one more… if you can! 🙈'];
+  const lines=['Aha! One catch… but I am still escaping! 😂','You got me! Don\'t celebrate yet! 😜','Not bad, Nammo… try catching me again! 💗','Just one more… if you can! 🙈'];
   chaseHint.textContent=lines[catches-1];
   placeInside(chaseGift);
   // Each successful catch shortens the automatic escape interval.
