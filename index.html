@@ -236,5 +236,31 @@ window.addEventListener('resize',()=>{if(playing){placeInside(chaseGift);placeIn
 resetGiftGame();
 
 </script>
+
+<script>
+/* Reliable welcome-screen entry fallback */
+(function () {
+  const enterButton = document.getElementById('enterBtn');
+  const mainContent = document.getElementById('mainContent');
+  if (!enterButton || !mainContent) return;
+
+  enterButton.addEventListener('click', function () {
+    mainContent.classList.remove('hidden');
+    mainContent.style.display = 'block';
+    mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const audio = document.getElementById('song');
+    const musicButton = document.getElementById('musicBtn');
+    if (audio && audio.paused) {
+      audio.play().then(function () {
+        if (musicButton) musicButton.textContent = '♫ Pause our song';
+      }).catch(function () {
+        if (musicButton) musicButton.textContent = '♫ Play our song';
+      });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
