@@ -92,9 +92,33 @@ button{font:inherit}.stars,.petals{position:fixed;inset:0;pointer-events:none;ov
 @media(prefers-reduced-motion:reduce){.chase-gift,.chase-decoy{transition:none}}
 
 
+
+#passwordGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 18%,#7d2446 0%,transparent 42%),linear-gradient(145deg,#260513,#4a071b 55%,#160712);color:#fff8f2;text-align:center}
+#passwordGate::before{content:"✦   ·   ✧       ·      ✦";position:absolute;top:13%;left:0;right:0;color:#f5e6cc;letter-spacing:18px;opacity:.8;font-size:18px}
+.password-card{width:min(100%,430px);padding:38px 28px;border:1px solid #f5e6cc77;border-radius:26px;background:rgba(30,5,18,.72);box-shadow:0 22px 70px #09020a88;backdrop-filter:blur(12px)}
+.password-card .lock{font-size:42px;margin-bottom:12px}
+.password-card h1{font-size:clamp(27px,6vw,38px);font-weight:normal;margin:8px 0 12px}
+.password-card p{color:#f4c6d7;line-height:1.6}
+.password-card input{width:100%;padding:15px 16px;border:1px solid #f4c6d7aa;border-radius:12px;background:#fff8f2;color:#4a071b;font-size:18px;text-align:center;letter-spacing:5px;outline:none}
+.password-card button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f4c6d7,#f5e6cc);color:#4a071b;font: bold 16px Georgia,serif;cursor:pointer}
+#passwordError{min-height:24px;color:#ffd0df;font-size:14px;margin:12px 0 0}
+
 </style>
 </head>
 <body>
+
+<div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+ <form class="password-card" id="passwordForm">
+  <div class="lock">♡</div>
+  <div class="eyebrow">A LITTLE SECRET</div>
+  <h1 id="passwordTitle">This little world is just for you</h1>
+  <p>Enter the password to step into your surprise. ❤️</p>
+  <input id="sitePassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" aria-label="Website password" required>
+  <button type="submit">Unlock my surprise ✧</button>
+  <div id="passwordError" aria-live="polite"></div>
+ </form>
+</div>
+
 <div class="stars" id="stars"></div><div class="petals" id="petals"></div>
 <button class="music" id="musicBtn" type="button">♫ Play our song</button>
 <header class="hero" id="top">
@@ -390,6 +414,28 @@ resetGiftGame();
   if(index<questions.length){render()}else{showCompletion()}
  });
  render();
+})();
+</script>
+
+
+<script>
+(function(){
+ const form=document.getElementById('passwordForm');
+ const field=document.getElementById('sitePassword');
+ const gate=document.getElementById('passwordGate');
+ const error=document.getElementById('passwordError');
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(field.value.trim()==='1203'){
+   gate.remove();
+   document.body.style.overflowX='hidden';
+  }else{
+   error.textContent='That is not the magic password. Try again. ❤️';
+   field.value='';
+   field.focus();
+  }
+ });
+ field.focus();
 })();
 </script>
 
