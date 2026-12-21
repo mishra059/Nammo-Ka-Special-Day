@@ -98,7 +98,18 @@
 <section class="section" id="gift">
    <h2>A little gift for you</h2><p class="sub">Go on, tap the gift. You deserve a surprise.</p>
    <div class="gift-area"><div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Open the gift"><div class="bow">∞</div><div class="lid"></div><div class="box"></div><div class="ribbon"></div></div>
-   <div class="gift-message hidden" id="giftMessage">If I could give you one thing today, it would be the ability to see yourself through my eyes — then you'd know how genuinely wonderful you are. ❤️</div></div>
+   <div class="gift-message hidden" id="giftMessage">If I could give you one thing today, it would be the ability to see yourself through my eyes — then you'd know how genuinely wonderful you are. ❤️</div>
+   <div id="giftSongReveal" class="hidden" style="margin:24px auto 0;padding:24px 20px;max-width:520px;border:1px solid #f5e6cc88;border-radius:20px;background:linear-gradient(135deg,#6e0b29dd,#3b0619ee);text-align:center">
+    <div style="font-size:34px;margin-bottom:8px">🎶 ❤️ 🎶</div>
+    <div class="eyebrow">A LITTLE SURPRISE</div>
+    <h3 style="color:#fff3f6;margin:12px 0">One song for you, from my side ❤️</h3>
+    <p style="color:#f4dce4;line-height:1.7">I wanted to sing something for you. It may not be perfect, but every word comes with love. ❤️</p>
+    <audio id="personalSong" controls preload="metadata" style="width:min(100%,420px);margin:14px auto;display:block">
+     <source src="bade_acche_final.mp3" type="audio/mpeg">
+     Your browser does not support audio playback.
+    </audio>
+    <p id="songPlayNote" style="color:#f4dce4;font-size:13px;margin:8px 0 0">A little something, sung just for you. ❤️</p>
+   </div></div>
   </section>
   <section class="section" id="letter">
    <h2>A letter, from my heart</h2><p class="sub">Take your time reading this. Every word is meant for you.</p>
@@ -152,17 +163,6 @@ And remember, no matter how far Oman is from Prayagraj, you are always close to 
     </div>
     <div class="quiz-result" id="quizResult" aria-live="polite"></div>
     <button class="secondary hidden" id="nextQuestion" style="margin-top:14px">Next question →</button>
-    <div id="songInterlude" class="hidden" style="margin-top:12px;padding:28px 20px;border:1px solid #f5e6cc88;border-radius:20px;background:linear-gradient(135deg,#6e0b29dd,#3b0619ee);">
-     <div style="font-size:38px;margin-bottom:10px">🎶 ❤️ 🎶</div>
-     <div class="eyebrow">A LITTLE SURPRISE</div>
-     <h3 style="color:#fff3f6;margin:12px 0">One song for you, from my side ❤️</h3>
-     <p style="color:#f4dce4;line-height:1.7">I wanted to sing something for you. It may not be perfect, but every word comes with love. ❤️</p>
-     <audio id="personalSong" controls preload="metadata" style="width:min(100%,420px);margin:14px auto;display:block">
-      <source src="bade_acche_final.mp3" type="audio/mpeg">
-      Your browser does not support audio playback.
-     </audio>
-     <button class="primary" id="continueAfterSong" style="margin-top:12px">Okay, let's continue ❤️</button>
-    </div>
    </div>
   </section>
   <section class="final" id="final">
@@ -183,7 +183,7 @@ function petals(){const p=document.createElement('span');p.className='petal';p.t
 const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');let playing=false;async function toggleMusic(){try{if(playing){song.pause();playing=false;musicBtn.textContent='♫ Play our song'}else{await song.play();playing=true;musicBtn.textContent='♫ Pause our song'}}catch(e){musicBtn.textContent='Tap to play our song ♫'}}musicBtn.addEventListener('click',toggleMusic);
 document.getElementById('enterBtn').addEventListener('click',()=>{document.getElementById('mainContent').classList.remove('hidden');document.getElementById('mainContent').scrollIntoView({behavior:'smooth'});toggleMusic();});
 const start=new Date(2026,2,1,0,0,0);function updateCounter(){let diff=Math.max(0,Date.now()-start.getTime());let sec=Math.floor(diff/1000);document.getElementById('days').textContent=Math.floor(sec/86400).toLocaleString();document.getElementById('hours').textContent=String(Math.floor(sec/3600)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(sec/60)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(sec%60).padStart(2,'0')}updateCounter();setInterval(updateCounter,1000);
-const gift=document.getElementById('giftBox'),giftMsg=document.getElementById('giftMessage');function openGift(){gift.classList.toggle('open');giftMsg.classList.toggle('hidden');for(let i=0;i<18;i++)setTimeout(petals,i*60)}gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+const gift=document.getElementById('giftBox'),giftMsg=document.getElementById('giftMessage'),giftSongReveal=document.getElementById('giftSongReveal'),personalSong=document.getElementById('personalSong'),songPlayNote=document.getElementById('songPlayNote');let giftOpened=false;function openGift(){gift.classList.add('open');giftMsg.classList.remove('hidden');giftSongReveal.classList.remove('hidden');if(!giftOpened){giftOpened=true;personalSong.currentTime=0;personalSong.play().then(()=>{songPlayNote.textContent='Playing a little something, sung just for you. ❤️'}).catch(()=>{songPlayNote.textContent='Tap play to hear your song. ❤️'});}for(let i=0;i<18;i++)setTimeout(petals,i*60)}gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
@@ -322,7 +322,6 @@ resetGiftGame();
  ];
  let index=0;
  const round=document.getElementById('quizRound'),progress=document.getElementById('quizProgress'),question=document.getElementById('question'),answers=document.getElementById('answers'),result=document.getElementById('quizResult'),next=document.getElementById('nextQuestion'),wrap=document.getElementById('openAnswerWrap'),input=document.getElementById('openAnswer'),save=document.getElementById('saveAnswer');
- const songInterlude=document.getElementById('songInterlude'),personalSong=document.getElementById('personalSong'),continueAfterSong=document.getElementById('continueAfterSong');
  function render(){
   const item=questions[index];round.textContent=item.round;progress.textContent='QUESTION '+(index+1)+' OF '+questions.length;question.textContent=item.q;answers.innerHTML='';result.textContent='';next.classList.add('hidden');wrap.classList.toggle('hidden',item.type!=='text');input.value='';
   if(item.type==='mc'){item.a.forEach(option=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=option;b.addEventListener('click',()=>{[...answers.children].forEach(x=>x.disabled=true);result.textContent='Awww, answer noted! ❤️';next.classList.remove('hidden')});answers.appendChild(b)});}
@@ -330,12 +329,9 @@ resetGiftGame();
  save.addEventListener('click',()=>{if(!input.value.trim()){result.textContent='Write a little something for me first. ❤️';return}result.textContent='That answer is saved for this little moment. ❤️';next.classList.remove('hidden')});
  function showCompletion(){round.textContent='ALL DONE · WITH LOVE';progress.textContent='12 OF 12 QUESTIONS COMPLETED';question.textContent='You made it through all my questions! 🥹';answers.innerHTML='';wrap.classList.add('hidden');result.textContent='I hope these questions made you smile. Thank you for playing, Anshika. ❤️';next.classList.add('hidden');}
  next.addEventListener('click',()=>{
-  // After the 3 funny questions, pause the quiz for Shivam's song.
-  if(index===2){round.textContent='A LITTLE SURPRISE · JUST FOR YOU';progress.textContent='A SONG FROM MY HEART';question.classList.add('hidden');answers.classList.add('hidden');wrap.classList.add('hidden');result.classList.add('hidden');next.classList.add('hidden');songInterlude.classList.remove('hidden');personalSong.currentTime=0;return;}
   index++;
   if(index<questions.length){render()}else{showCompletion()}
  });
- continueAfterSong.addEventListener('click',()=>{personalSong.pause();songInterlude.classList.add('hidden');question.classList.remove('hidden');answers.classList.remove('hidden');result.classList.remove('hidden');index=3;render();});
  render();
 })();
 </script>
