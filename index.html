@@ -8,7 +8,64 @@
 <title>For Anshika, With Love ❤️</title>
 <style>
 :root{--bg:#4a071b;--pink:#f4c6d7;--rose:#b51f45;--lav:#f5e6cc;--gold:#f5e6cc;--cream:#fff8f2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 10%,#800f2f 0,transparent 38%),radial-gradient(ellipse at 85% 45%,#6e0b29 0,transparent 38%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}button{font:inherit}.stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff;animation:twinkle 2.4s infinite alternate}.petal{position:absolute;top:-30px;font-size:18px;animation:fall linear forwards;opacity:.8}@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes glow{50%{text-shadow:0 0 22px #f4c6d7,0 0 48px #f5e6cc}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 10%,#800f2f 0,transparent 38%),radial-gradient(ellipse at 85% 45%,#6e0b29 0,transparent 38%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+
+/* Romantic moonlit theme, activated when the gift is opened */
+body{transition:background 1.8s ease,color 1.8s ease}
+body.night-sky-mode{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(56,77,132,.30),transparent 38%),
+  radial-gradient(ellipse at 15% 75%,rgba(99,44,112,.22),transparent 35%),
+  linear-gradient(160deg,#050817 0%,#10152f 48%,#210f35 100%);
+ color:#fff8f5;
+}
+body.night-sky-mode::before{
+ content:"";position:fixed;z-index:0;pointer-events:none;
+ width:92px;height:92px;right:11%;top:9%;
+ border-radius:50%;background:#fff4d6;
+ box-shadow:0 0 22px 5px rgba(255,239,194,.42),0 0 75px 22px rgba(191,205,255,.18);
+ transition:opacity 1.5s ease;opacity:.96;
+}
+body.night-sky-mode::after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65;
+ background-image:
+  radial-gradient(1.5px 1.5px at 8% 18%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 22% 42%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 39% 12%,#ffe8bd 98%,transparent),
+  radial-gradient(1px 1px at 61% 31%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 78% 17%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 88% 56%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 31% 78%,#ffe8bd 98%,transparent),
+  radial-gradient(1px 1px at 69% 83%,#fff 98%,transparent);
+ background-size:100% 100%;
+}
+body.night-sky-mode .section h2,
+body.night-sky-mode .hero h1{color:#fff0d7}
+body.night-sky-mode .sub,
+body.night-sky-mode .hero p{color:#e1d9f4}
+body.night-sky-mode .music{
+ background:rgba(12,16,42,.88);border-color:#d9d5ff66;
+}
+body.night-sky-mode .gift-message{
+ background:linear-gradient(135deg,rgba(30,35,77,.94),rgba(43,18,62,.96));
+ border-color:#e9d9ff88;
+}
+body.night-sky-mode #giftSongReveal{
+ background:linear-gradient(145deg,rgba(18,27,62,.96),rgba(49,23,70,.97))!important;
+ border-color:#d9d5ff99!important;
+ box-shadow:0 0 38px rgba(164,174,255,.16);
+}
+body.night-sky-mode .eyebrow{color:#f5dfb8}
+body.night-sky-mode .gift .box{
+ background:linear-gradient(135deg,#a43d72,#55316f);
+ box-shadow:0 12px 38px rgba(172,105,205,.28);
+}
+body.night-sky-mode .gift .lid{background:linear-gradient(135deg,#f0d6b4,#b68bb4)}
+body.night-sky-mode .gift .ribbon,
+body.night-sky-mode .gift .bow{color:#fff0d7;background:#fff0d7}
+body.night-sky-mode .petal{filter:drop-shadow(0 0 5px rgba(255,210,236,.55))}
+@media(prefers-reduced-motion:reduce){body,body::before{transition:none}}
+button{font:inherit}.stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff;animation:twinkle 2.4s infinite alternate}.petal{position:absolute;top:-30px;font-size:18px;animation:fall linear forwards;opacity:.8}@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes glow{50%{text-shadow:0 0 22px #f4c6d7,0 0 48px #f5e6cc}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .wrap{position:relative;z-index:1;max-width:1050px;margin:auto;padding:24px}.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 18px}.hero-card{max-width:760px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:20px 0;color:#fff;animation:glow 3s infinite}.hero p{font-size:clamp(17px,2.7vw,22px);line-height:1.7;color:#f4dce4}.primary,.secondary{border:1px solid #f5e6cc;border-radius:999px;padding:14px 25px;color:#fff;background:linear-gradient(120deg,#a51d43,#6e0b29);cursor:pointer;box-shadow:0 8px 30px #a51d4344;transition:.25s}.primary:hover,.secondary:hover{transform:translateY(-3px);filter:brightness(1.15)}.secondary{background:#ffffff12;border-color:#ffffff55}.music{position:fixed;right:16px;bottom:16px;z-index:5;background:#4a071be8;border:1px solid #ffffff38;border-radius:999px;padding:10px 15px;color:#fff;backdrop-filter:blur(12px);cursor:pointer}.section{padding:78px 0;scroll-margin-top:25px}.section h2{text-align:center;font-size:clamp(30px,5vw,48px);color:#f5e6cc;margin:0 0 14px}.sub{text-align:center;color:#e6c5d0;line-height:1.7;margin:0 auto 34px;max-width:650px}.hidden{display:none!important}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo{padding:11px 11px 18px;background:#fff;color:#4b2030;transform:rotate(var(--rot));box-shadow:0 12px 30px #0005;cursor:pointer;transition:.3s}.photo:hover{transform:rotate(0) translateY(-8px) scale(1.03);z-index:2}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#ead6dc}.photo span{display:block;text-align:center;padding-top:12px;font-style:italic}.counter{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}.timebox{min-width:105px;padding:18px 12px;text-align:center;border:1px solid #ffffff35;background:#ffffff0b;border-radius:18px;backdrop-filter:blur(8px)}.timebox strong{display:block;font: bold 32px Arial;color:#ffd0e6}.timebox span{font:11px Arial;letter-spacing:.14em;color:#cda8b5}.note{text-align:center;color:#cda8b5;font:12px Arial}.gift-area{text-align:center}.gift{position:relative;width:150px;height:125px;margin:38px auto 22px;cursor:pointer;animation:float 2.5s ease-in-out infinite}.gift .box{position:absolute;bottom:0;left:10px;width:130px;height:88px;border-radius:8px;background:linear-gradient(135deg,#c62b53,#760b2b);box-shadow:0 15px 40px #c62b5344}.gift .lid{position:absolute;top:22px;left:0;width:150px;height:30px;border-radius:7px;background:linear-gradient(135deg,#f0b9a0,#bd6d55);transition:.6s;z-index:2}.gift .ribbon{position:absolute;left:66px;top:22px;width:18px;height:103px;background:#f5e6cc;z-index:3}.gift .bow{position:absolute;top:0;left:51px;color:#f5e6cc;font-size:36px;z-index:4}.gift.open .lid{transform:translateY(-55px) rotate(-12deg)}.gift-message{max-width:650px;margin:20px auto;padding:25px;border:1px solid #f5e6cc99;border-radius:20px;background:linear-gradient(135deg,#7d1233ee,#4a071bee);color:#fff8f2;font-size:22px;line-height:1.6;text-shadow:0 1px 3px #25000d;box-shadow:0 12px 35px #16000b55;animation:rise .7s}.letter{max-width:800px;margin:auto;padding:clamp(22px,5vw,48px);background:linear-gradient(135deg,#fff5e9,#fff8f2);color:#56334c;border-radius:4px;box-shadow:0 20px 70px #0006;line-height:1.85;font-size:17px;white-space:pre-line}.letter .sign{text-align:right;font-style:italic;color:#9b2547}.quiz-card{max-width:650px;margin:auto;text-align:center;padding:28px;border:1px solid #ffffff30;border-radius:22px;background:#ffffff0b}.quiz-card h3{font-size:25px;color:#ffe0ef}.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.answer{border:1px solid #ffffff4d;background:#ffffff12;color:#fff;padding:12px 18px;border-radius:999px;cursor:pointer}.answer:hover{background:#a51d43}.quiz-result{min-height:28px;color:#f5e6cc;margin-top:20px}.final{text-align:center;padding:110px 12px 130px}.final h2{font-size:clamp(35px,7vw,70px);animation:glow 3s infinite}.final p{font-size:20px;line-height:1.8;color:#f3dce4}.heart{font-size:42px;animation:float 2s infinite}.footer{text-align:center;color:#c69aaa;font:12px Arial;padding:20px}.lightbox{position:fixed;inset:0;background:#080510ee;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}.lightbox img{max-width:min(90vw,700px);max-height:82vh;object-fit:contain;border:8px solid #fff}.lightbox button{position:absolute;top:20px;right:20px;background:#fff;color:#321;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}.nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font:12px Arial;letter-spacing:.08em}.nav a{color:#e8d5f2;text-decoration:none;border-bottom:1px solid #ffffff35;padding:8px}.intro{font-size:18px;line-height:1.7}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo{padding:7px 7px 13px}.photo span{font-size:13px}.section{padding:58px 0}.timebox{min-width:75px}.timebox strong{font-size:25px}.letter{font-size:15px}.music{font-size:12px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.wrap{padding:16px}}
@@ -183,7 +240,7 @@ function petals(){const p=document.createElement('span');p.className='petal';p.t
 const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');let playing=false;async function toggleMusic(){if(!personalSong.paused){return}try{if(playing){song.pause();playing=false;musicBtn.textContent='♫ Play our song'}else{await song.play();playing=true;musicBtn.textContent='♫ Pause our song'}}catch(e){musicBtn.textContent='Tap to play our song ♫'}}musicBtn.addEventListener('click',toggleMusic);
 document.getElementById('enterBtn').addEventListener('click',()=>{document.getElementById('mainContent').classList.remove('hidden');document.getElementById('mainContent').scrollIntoView({behavior:'smooth'});toggleMusic();});
 const start=new Date(2026,2,1,0,0,0);function updateCounter(){let diff=Math.max(0,Date.now()-start.getTime());let sec=Math.floor(diff/1000);document.getElementById('days').textContent=Math.floor(sec/86400).toLocaleString();document.getElementById('hours').textContent=String(Math.floor(sec/3600)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(sec/60)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(sec%60).padStart(2,'0')}updateCounter();setInterval(updateCounter,1000);
-const gift=document.getElementById('giftBox'),giftMsg=document.getElementById('giftMessage'),giftSongReveal=document.getElementById('giftSongReveal'),personalSong=document.getElementById('personalSong'),songPlayNote=document.getElementById('songPlayNote');let giftOpened=false;function openGift(){gift.classList.add('open');giftMsg.classList.remove('hidden');giftSongReveal.classList.remove('hidden');if(!giftOpened){giftOpened=true;song.pause();playing=false;musicBtn.textContent='Your song is playing ❤️';personalSong.currentTime=0;personalSong.play().then(()=>{songPlayNote.textContent='Playing a little something, sung just for you. ❤️';}).catch(()=>{songPlayNote.textContent='Tap play to hear your song. ❤️';musicBtn.textContent='♫ Play our song';});}for(let i=0;i<18;i++)setTimeout(petals,i*60)}personalSong.addEventListener('play',()=>{song.pause();playing=false;musicBtn.textContent='Your song is playing ❤️';});personalSong.addEventListener('ended',()=>{musicBtn.textContent='♫ Play our song';});gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+const gift=document.getElementById('giftBox'),giftMsg=document.getElementById('giftMessage'),giftSongReveal=document.getElementById('giftSongReveal'),personalSong=document.getElementById('personalSong'),songPlayNote=document.getElementById('songPlayNote');let giftOpened=false;function openGift(){document.body.classList.add('night-sky-mode');gift.classList.add('open');giftMsg.classList.remove('hidden');giftSongReveal.classList.remove('hidden');if(!giftOpened){giftOpened=true;song.pause();playing=false;musicBtn.textContent='Your song is playing ❤️';personalSong.currentTime=0;personalSong.play().then(()=>{songPlayNote.textContent='Playing a little something, sung just for you. ❤️';}).catch(()=>{songPlayNote.textContent='Tap play to hear your song. ❤️';musicBtn.textContent='♫ Play our song';});}for(let i=0;i<18;i++)setTimeout(petals,i*60)}personalSong.addEventListener('play',()=>{song.pause();playing=false;musicBtn.textContent='Your song is playing ❤️';});personalSong.addEventListener('ended',()=>{musicBtn.textContent='♫ Play our song';});gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 
 document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.remove('hidden')}));function closeLightbox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('closeLightbox').onclick=closeLightbox;document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
 document.getElementById('againBtn').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('mainContent').classList.add('hidden')};
